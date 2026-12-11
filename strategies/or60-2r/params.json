@@ -1,0 +1,9 @@
+{
+  "id": "or60-2r",
+  "origin": "adapted",
+  "status": "watch",
+  "rangeMin": 60,
+  "targetR": 2,
+  "side": "both",
+  "stop": "range"
+}

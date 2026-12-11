@@ -1,0 +1,12 @@
+{
+  "id": "overnight-drift",
+  "status": "rejected",
+  "headline": "No stable edge. Costs eat it.",
+  "hourly": {
+    "trades": 176,
+    "net_usd": -141,
+    "pf": 0.98,
+    "year1_net_usd": -597,
+    "year2_net_usd": 455
+  }
+}

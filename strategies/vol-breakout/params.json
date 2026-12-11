@@ -1,0 +1,10 @@
+{
+  "id": "vol-breakout",
+  "origin": "found",
+  "status": "watch",
+  "k": 0.5,
+  "stopK": 0.75,
+  "lastEntry": "13:30",
+  "side": "both",
+  "targetR": null
+}

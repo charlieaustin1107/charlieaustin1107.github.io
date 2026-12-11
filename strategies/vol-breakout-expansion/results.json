@@ -1,0 +1,21 @@
+{
+  "id": "vol-breakout-expansion",
+  "status": "watch",
+  "headline": "Lead of the evening session. Worst drawdown is under $2,000 on the 2-year and 5-year windows that were reported. Not a pass until the missing gates are run.",
+  "two_year": {
+    "trades": 112,
+    "net_usd": 14864,
+    "max_drawdown_usd": 1678
+  },
+  "held_out_6m": {
+    "net_usd": 6326
+  },
+  "five_year": {
+    "max_drawdown_usd": 1678,
+    "note": "Same $1,678 worst drawdown reported for 2 and 5 years."
+  },
+  "lucid_50k": {
+    "pass_pct": 76,
+    "fail_pct": 0
+  }
+}

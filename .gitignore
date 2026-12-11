@@ -1,0 +1,10 @@
+# Market data stays off git. Specs in data/*.json and data/README.md are allowed.
+data/**/*.csv
+data/**/*.parquet
+data/**/*.jsonl
+data/**/*candle*
+data/**/*ohlc*
+data/**/*bars*
+*.dbn
+*.dbn.zst
+data/databento/

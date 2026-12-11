@@ -1,0 +1,10 @@
+{
+  "id": "vol-breakout-expansion",
+  "origin": "adapted",
+  "status": "watch",
+  "k": 0.5,
+  "stopK": 0.75,
+  "lastEntry": "13:30",
+  "side": "both",
+  "onlyAfter": "expansion day"
+}
