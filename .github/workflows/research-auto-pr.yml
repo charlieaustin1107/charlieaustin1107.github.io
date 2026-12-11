@@ -1,0 +1,120 @@
+# Opens (or updates) a pull request into main whenever a research/* branch is pushed.
+# Never merges. Never pushes. Research branches only.
+name: Research auto-PR
+
+on:
+  push:
+    branches:
+      - 'research/**'
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: research-auto-pr-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  open-or-update-pr:
+    if: ${{ !github.event.deleted }}
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      BRANCH: ${{ github.ref_name }}
+      BASE: main
+      BEFORE: ${{ github.event.before }}
+      AFTER: ${{ github.sha }}
+      PUSHED_BY: ${{ github.actor }}
+    steps:
+      - name: Check out the pushed branch with full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Fetch the base branch
+        run: git fetch --no-tags origin "+refs/heads/${BASE}:refs/remotes/origin/${BASE}"
+
+      - name: Guard - the branch may only change files under research/
+        id: guard
+        run: |
+          set -euo pipefail
+          ZERO=0000000000000000000000000000000000000000
+          MB="$(git merge-base "origin/${BASE}" HEAD || true)"
+          if [ -n "$BEFORE" ] && [ "$BEFORE" != "$ZERO" ] && git rev-parse --verify -q "${BEFORE}^{commit}" >/dev/null; then
+            FROM="$BEFORE"
+          else
+            FROM="${MB:-$ZERO}"
+          fi
+          push_changed() {
+            if [ "$FROM" = "$ZERO" ]; then git diff --name-only --no-renames --root HEAD
+            else git diff --name-only --no-renames "$FROM" HEAD; fi
+          }
+          branch_changed() {
+            if [ -n "$MB" ]; then git diff --name-only --no-renames "$MB" HEAD
+            else git diff --name-only --no-renames --root HEAD; fi
+          }
+          bad_push="$(push_changed | grep -v '^research/' || true)"
+          bad_branch="$(branch_changed | grep -v '^research/' || true)"
+          if [ -n "$bad_push" ] || [ -n "$bad_branch" ]; then
+            {
+              echo "::error title=Research branch guard failed::${BRANCH} changes files outside research/. No pull request was opened or updated."
+              echo "Files outside research/ changed by this push:"; printf '%s\n' "${bad_push:-  (none)}"
+              echo "Files outside research/ on the branch compared with ${BASE}:"; printf '%s\n' "${bad_branch:-  (none)}"
+            } >&2
+            exit 1
+          fi
+          echo "Guard passed: only research/ files changed."
+
+      - name: Build the PR description
+        run: |
+          set -euo pipefail
+          # Take the script from main (the reviewed copy); fall back to the branch copy if main doesn't have it yet.
+          SCRIPT="$RUNNER_TEMP/build-pr-body.sh"
+          if ! git show "origin/${BASE}:.github/scripts/build-pr-body.sh" > "$SCRIPT" 2>/dev/null; then
+            if [ -f .github/scripts/build-pr-body.sh ]; then cp .github/scripts/build-pr-body.sh "$SCRIPT"
+            else : > "$SCRIPT"; fi
+          fi
+          minimal() { printf 'Branch `%s` -> `%s`.\n\n_%s_\n' "$BRANCH" "$BASE" "auto-opened, not merged; review before merging" > "$1"; }
+          if [ -s "$SCRIPT" ] && bash "$SCRIPT" body --out "$RUNNER_TEMP/pr-body.md"; then :; else
+            echo "::warning::Could not build the full description; using a minimal one."; minimal "$RUNNER_TEMP/pr-body.md"; fi
+          if [ -s "$SCRIPT" ] && bash "$SCRIPT" comment --out "$RUNNER_TEMP/pr-comment.md"; then :; else
+            printf 'New commit `%s` on `%s`. auto-opened, not merged; review before merging.\n' "${AFTER:0:7}" "$BRANCH" > "$RUNNER_TEMP/pr-comment.md"; fi
+
+      - name: Create or update the pull request into main
+        run: |
+          set -euo pipefail
+          case "$BRANCH" in
+            research/quint-*) DATE="${BRANCH#research/quint-}" ;;
+            *) DATE="$(printf '%s' "$BRANCH" | grep -oE '[0-9]{4}-[0-9]{2}-[0-9]{2}' | head -n1 || true)"; DATE="${DATE:-$BRANCH}" ;;
+          esac
+          TITLE="Quint research: ${DATE}"
+
+          NUM="$(gh pr list --repo "$REPO" --head "$BRANCH" --base "$BASE" --state open --json number --jq '.[0].number // empty')"
+
+          if [ -z "$NUM" ]; then
+            if [ "$(git rev-list --count "origin/${BASE}..HEAD")" = "0" ]; then
+              echo "Branch ${BRANCH} has no commits that ${BASE} lacks; nothing to open."
+              exit 0
+            fi
+            URL="$(gh pr create --repo "$REPO" --base "$BASE" --head "$BRANCH" --title "$TITLE" --body-file "$RUNNER_TEMP/pr-body.md")"
+            NUM="${URL##*/}"
+            echo "Opened PR #${NUM}: ${URL}"
+          else
+            gh pr edit "$NUM" --repo "$REPO" --body-file "$RUNNER_TEMP/pr-body.md"
+            gh pr comment "$NUM" --repo "$REPO" --body-file "$RUNNER_TEMP/pr-comment.md"
+            echo "Updated PR #${NUM} and added a comment about ${AFTER:0:7}."
+          fi
+          echo "PR_NUM=${NUM}" >> "$GITHUB_ENV"
+
+      - name: Label the pull request 'research' and 'auto'
+        if: ${{ env.PR_NUM != '' }}
+        run: |
+          set -uo pipefail
+          gh label create research --repo "$REPO" --color 0E8A16 --description "Quint research (paper only)" 2>/dev/null || true
+          gh label create auto --repo "$REPO" --color C5DEF5 --description "Opened automatically by GitHub Actions" 2>/dev/null || true
+          if ! gh pr edit "$PR_NUM" --repo "$REPO" --add-label research --add-label auto; then
+            echo "::warning::Could not add labels to PR #${PR_NUM}. If label creation needs more rights, add the labels by hand; the PR itself is fine."
+          fi
