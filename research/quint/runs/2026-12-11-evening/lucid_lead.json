@@ -1,0 +1,14 @@
+[
+ {
+  "id": "improve-vol",
+  "key": "regime: after expansion days",
+  "lucid2y": {
+   "pass": 0.76,
+   "fail": 0
+  },
+  "lucid5y": {
+   "pass": 0.9,
+   "fail": 0
+  }
+ }
+]

@@ -1,0 +1,15 @@
+strategy,settings,status,reason,date
+or30-1.5r,rangeMin=30;cutoffMin=120;stop=range;targetR=1.5;side=both,degrading,"last 6 months negative (-876); last-12m drawdown $6,854 beyond any earlier year (max $4,134)",2026-12-11
+or35-2r,rangeMin=35;cutoffMin=120;stop=range;targetR=2;side=both,degrading,"last-12m drawdown $7,189 beyond any earlier year (max $3,496)",2026-12-11
+or60-2r,rangeMin=60;cutoffMin=180;stop=range;targetR=2;side=both,degrading,"last-12m drawdown $5,390 beyond any earlier year (max $3,989)",2026-12-11
+idea-vol-breakout-open,k=0.5;stopK=0.75;lastEntry=810;side=both;targetR=none,degrading,"last-12m drawdown $3,731 beyond any earlier year (max $3,075)",2026-12-11
+botlab-12,lookbackDays=14;volatilityMultiplier=0.8;checkEvery=30,degrading,"last-12m drawdown $3,501 beyond any earlier year (max $3,490)",2026-12-11
+app-20-candle-breakout,n=15;stopAtr=1.5;targetR=4;side=both;maxTrades=2,ok,recent windows in line with the 5-year record,2026-12-11
+idea-atr-band-trend-overlay-5m,k=0.4;atrN=14;overlay=false;closeMin=955,degrading,"last-12m drawdown $4,762 beyond any earlier year (max $3,802)",2026-12-11
+idea-open-45min-momentum-15m,stopAtr=2;targetR=3;atrN=20,degrading,"last-12m drawdown $7,294 beyond any earlier year (max $3,108)",2026-12-11
+idea-vid-first-hour-direction-15m,at=60;stop=range,degrading,"last-12m drawdown $5,262 beyond any earlier year (max $2,724)",2026-12-11
+idea-vid-trend-fvg-15m,disp=1.5;tpR=3,ok,recent windows in line with the 5-year record,2026-12-11
+ddfix-vol-breakout,k=0.5;stopK=0.75;lastEntry=810;trend=none;stopCap=none,degrading,"last-12m drawdown $3,731 beyond any earlier year (max $3,075)",2026-12-11
+ddfix-open45,stopAtr=2;targetR=2;atrN=20;trend=sma20;riskCap=none,degrading,"last-12m drawdown $4,846 beyond any earlier year (max $2,592)",2026-12-11
+ddfix-20-candle,n=20;stopAtr=1.5;targetR=4;side=both;maxTrades=2;trend=sma50;dayLoss=500,ok,recent windows in line with the 5-year record,2026-12-11
+ddfix-or60,rangeMin=45;cutoffMin=180;stop=mid;targetR=2;side=both;trend=sma50;riskCap=250,ok,recent windows in line with the 5-year record,2026-12-11
