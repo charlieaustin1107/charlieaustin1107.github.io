@@ -2,6 +2,8 @@
 
 Public showcase for Quint, plus a paper-research index. This is not the Quint application source.
 
+AI contributions on this repo are authored as Grok Bot.
+
 ## Start here
 
 Read in this order:
