@@ -1,0 +1,5 @@
+strategy,settings,net_2y,delay1_net_2y,delay_keeps,slip2_net_2y,badprint_removed_net_2y,badprint_change,best10_days_with_flagged_bar
+idea-vol-breakout-open,k=0.5;stopK=0.75;lastEntry=810;side=both;targetR=none,20094,18993,0.95,19788,16150,-0.196,3
+idea-open-45min-momentum-15m,stopAtr=2;targetR=3;atrN=20,12950,12155,0.94,12358,13016,0.005,2
+ddfix-20-candle,n=20;stopAtr=1.5;targetR=4;side=both;maxTrades=2;trend=sma50;dayLoss=500,7661,2896,0.38,7415,9216,0.203,0
+ddfix-or60,rangeMin=45;cutoffMin=180;stop=mid;targetR=2;side=both;trend=sma50;riskCap=250,3128,2928,0.94,2940,3672,0.174,0

@@ -1,0 +1,170 @@
+[
+ {
+  "id": "or30-1.5r",
+  "key": "rangeMin=30;cutoffMin=120;stop=range;targetR=1.5;side=both",
+  "lucid2y": {
+   "pass": 0.3,
+   "fail": 0.64
+  },
+  "lucid5y": {
+   "pass": 0.5,
+   "fail": 0.47
+  }
+ },
+ {
+  "id": "or35-2r",
+  "key": "rangeMin=35;cutoffMin=120;stop=range;targetR=2;side=both",
+  "lucid2y": {
+   "pass": 0.18,
+   "fail": 0.74
+  },
+  "lucid5y": {
+   "pass": 0.47,
+   "fail": 0.5
+  }
+ },
+ {
+  "id": "or60-2r",
+  "key": "rangeMin=60;cutoffMin=180;stop=range;targetR=2;side=both",
+  "lucid2y": {
+   "pass": 0.48,
+   "fail": 0.48
+  },
+  "lucid5y": {
+   "pass": 0.36,
+   "fail": 0.62
+  }
+ },
+ {
+  "id": "idea-vol-breakout-open",
+  "key": "k=0.5;stopK=0.75;lastEntry=810;side=both;targetR=none",
+  "lucid2y": {
+   "pass": 0.71,
+   "fail": 0.23
+  },
+  "lucid5y": {
+   "pass": 0.7,
+   "fail": 0.28
+  }
+ },
+ {
+  "id": "botlab-12",
+  "key": "lookbackDays=14;volatilityMultiplier=0.8;checkEvery=30",
+  "lucid2y": {
+   "pass": 0.07,
+   "fail": 0.78
+  },
+  "lucid5y": {
+   "pass": 0.62,
+   "fail": 0.32
+  }
+ },
+ {
+  "id": "app-20-candle-breakout",
+  "key": "n=15;stopAtr=1.5;targetR=4;side=both;maxTrades=2",
+  "lucid2y": {
+   "pass": 0.41,
+   "fail": 0.5
+  },
+  "lucid5y": {
+   "pass": 0.46,
+   "fail": 0.5
+  }
+ },
+ {
+  "id": "idea-atr-band-trend-overlay-5m",
+  "key": "k=0.4;atrN=14;overlay=false;closeMin=955",
+  "lucid2y": {
+   "pass": 0.05,
+   "fail": 0.78
+  },
+  "lucid5y": {
+   "pass": 0.58,
+   "fail": 0.36
+  }
+ },
+ {
+  "id": "idea-open-45min-momentum-15m",
+  "key": "stopAtr=2;targetR=3;atrN=20",
+  "lucid2y": {
+   "pass": 0.61,
+   "fail": 0.3
+  },
+  "lucid5y": {
+   "pass": 0.81,
+   "fail": 0.16
+  }
+ },
+ {
+  "id": "idea-vid-first-hour-direction-15m",
+  "key": "at=60;stop=range",
+  "lucid2y": {
+   "pass": 0.22,
+   "fail": 0.61
+  },
+  "lucid5y": {
+   "pass": 0.65,
+   "fail": 0.28
+  }
+ },
+ {
+  "id": "idea-vid-trend-fvg-15m",
+  "key": "disp=1.5;tpR=3",
+  "lucid2y": {
+   "pass": 0.43,
+   "fail": 0.24
+  },
+  "lucid5y": {
+   "pass": 0.46,
+   "fail": 0.41
+  }
+ },
+ {
+  "id": "ddfix-vol-breakout",
+  "key": "k=0.5;stopK=0.75;lastEntry=810;trend=none;stopCap=none",
+  "lucid2y": {
+   "pass": 0.71,
+   "fail": 0.23
+  },
+  "lucid5y": {
+   "pass": 0.7,
+   "fail": 0.28
+  }
+ },
+ {
+  "id": "ddfix-open45",
+  "key": "stopAtr=2;targetR=2;atrN=20;trend=sma20;riskCap=none",
+  "lucid2y": {
+   "pass": 0.43,
+   "fail": 0.55
+  },
+  "lucid5y": {
+   "pass": 0.75,
+   "fail": 0.24
+  }
+ },
+ {
+  "id": "ddfix-20-candle",
+  "key": "n=20;stopAtr=1.5;targetR=4;side=both;maxTrades=2;trend=sma50;dayLoss=500",
+  "lucid2y": {
+   "pass": 0.81,
+   "fail": 0.04
+  },
+  "lucid5y": {
+   "pass": 0.76,
+   "fail": 0.18
+  }
+ },
+ {
+  "id": "ddfix-or60",
+  "key": "rangeMin=45;cutoffMin=180;stop=mid;targetR=2;side=both;trend=sma50;riskCap=250",
+  "lucid2y": {
+   "pass": 0.36,
+   "fail": 0
+  },
+  "lucid5y": {
+   "pass": 0.32,
+   "fail": 0.4
+  }
+ }
+]
