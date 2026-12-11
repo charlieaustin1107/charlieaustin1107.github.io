@@ -1,0 +1,12 @@
+{
+  "id": "or35-2r",
+  "status": "rejected",
+  "headline": "Failed the evening 2-year gate. 5-year drawdown $7,510.",
+  "five_year": {
+    "trades": 1097,
+    "net_usd": 9228,
+    "held_out_trades": 214,
+    "held_out_net_usd": 968,
+    "max_drawdown_usd": 7510
+  }
+}

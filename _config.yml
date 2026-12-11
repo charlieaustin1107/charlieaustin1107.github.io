@@ -1,3 +1,13 @@
 theme: jekyll-theme-minimal
 title: Charlie's homepage
 description: Bookmark this to keep an eye on my project updates!
+# The public site is the showcase (index.html). Research notes stay in git
+# and are not published by GitHub Pages.
+exclude:
+  - strategies
+  - research
+  - decisions
+  - data
+  - archive
+  - scripts
+  - CONFLICTS.md

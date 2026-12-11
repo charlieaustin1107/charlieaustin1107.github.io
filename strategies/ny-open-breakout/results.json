@@ -1,0 +1,12 @@
+{
+  "id": "ny-open-breakout",
+  "status": "rejected",
+  "headline": "Held-out year was negative. Dropped.",
+  "five_year": {
+    "trades": 1275,
+    "net_usd": 17962,
+    "held_out_net_usd": -3038,
+    "held_out_trades": 255,
+    "max_drawdown_usd": 9147
+  }
+}

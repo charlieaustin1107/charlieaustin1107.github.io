@@ -1,0 +1,10 @@
+{
+  "id": "or30-1.5r",
+  "origin": "adapted",
+  "status": "rejected",
+  "rangeMin": 30,
+  "targetR": 1.5,
+  "side": "both",
+  "stop": "range",
+  "cutoffMin": 120
+}

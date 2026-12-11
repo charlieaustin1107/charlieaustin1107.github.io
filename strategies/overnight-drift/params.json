@@ -1,0 +1,8 @@
+{
+  "id": "overnight-drift",
+  "origin": "found",
+  "status": "rejected",
+  "entry": "02:00",
+  "exit": "03:00",
+  "stop_pct": 0.5
+}

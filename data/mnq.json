@@ -1,0 +1,24 @@
+{
+  "instrument": "MNQ",
+  "name": "Micro E-mini Nasdaq-100 futures",
+  "point_value_usd": 2,
+  "tick_size_points": 0.25,
+  "tick_value_usd": 0.5,
+  "costs": {
+    "commission_per_side_usd": 0.5,
+    "slippage_ticks_per_fill": 1,
+    "slippage_usd_per_fill": 0.5,
+    "note": "Paper research in this repo also used $0.74/side in the 10-11 Dec batches ($2.48 per round turn). The spec here is the $0.50/side plus 1 tick figure named for this restructure. Do not mix the two without saying which one a result used."
+  },
+  "margin": {
+    "initial_usd": null,
+    "maintenance_usd": null,
+    "note": "Placeholder. Read the live account; do not invent a margin number."
+  },
+  "account": {
+    "size_usd": null,
+    "note": "Placeholder. Account size is read from the connected account, not stored here."
+  },
+  "drawdown_cap_usd": 2000,
+  "drawdown_cap_note": "Quint factory survivor gate: worst drawdown under $2,000 on 1 MNQ. Paper research only. Not a live risk limit by itself."
+}
