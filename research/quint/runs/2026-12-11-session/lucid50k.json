@@ -1,0 +1,102 @@
+[
+ {
+  "id": "or30-1.5r",
+  "key": "rangeMin=30;cutoffMin=120;stop=range;targetR=1.5;side=both",
+  "mc_pass": 0.1608,
+  "mc_fail": 0.3804,
+  "chrono": {
+   "pass": 0.5046511627906977,
+   "fail": 0.47054263565891474
+  }
+ },
+ {
+  "id": "or35-2r",
+  "key": "rangeMin=35;cutoffMin=120;stop=range;targetR=2;side=both",
+  "mc_pass": 0.1496,
+  "mc_fail": 0.4098,
+  "chrono": {
+   "pass": 0.4720930232558139,
+   "fail": 0.49612403100775193
+  }
+ },
+ {
+  "id": "or60-2r",
+  "key": "rangeMin=60;cutoffMin=180;stop=range;targetR=2;side=both",
+  "mc_pass": 0.135,
+  "mc_fail": 0.2862,
+  "chrono": {
+   "pass": 0.3612403100775194,
+   "fail": 0.6209302325581395
+  }
+ },
+ {
+  "id": "idea-vol-breakout-open",
+  "key": "k=0.5;stopK=0.75;lastEntry=810;side=both;targetR=none",
+  "mc_pass": 0.1882,
+  "mc_fail": 0.1768,
+  "chrono": {
+   "pass": 0.7007751937984497,
+   "fail": 0.27674418604651163
+  }
+ },
+ {
+  "id": "botlab-12",
+  "key": "lookbackDays=14;volatilityMultiplier=0.8;checkEvery=30",
+  "mc_pass": 0.102,
+  "mc_fail": 0.1614,
+  "chrono": {
+   "pass": 0.6224806201550388,
+   "fail": 0.31705426356589145
+  }
+ },
+ {
+  "id": "app-20-candle-breakout",
+  "key": "n=15;stopAtr=1.5;targetR=4;side=both;maxTrades=2",
+  "mc_pass": 0.1452,
+  "mc_fail": 0.2428,
+  "chrono": {
+   "pass": 0.462015503875969,
+   "fail": 0.5023255813953489
+  }
+ },
+ {
+  "id": "idea-atr-band-trend-overlay-5m",
+  "key": "k=0.4;atrN=14;overlay=false;closeMin=955",
+  "mc_pass": 0.127,
+  "mc_fail": 0.2098,
+  "chrono": {
+   "pass": 0.5767441860465117,
+   "fail": 0.3550387596899225
+  }
+ },
+ {
+  "id": "idea-open-45min-momentum-15m",
+  "key": "stopAtr=2;targetR=3;atrN=20",
+  "mc_pass": 0.2566,
+  "mc_fail": 0.3442,
+  "chrono": {
+   "pass": 0.810077519379845,
+   "fail": 0.15503875968992248
+  }
+ },
+ {
+  "id": "idea-vid-first-hour-direction-15m",
+  "key": "at=60;stop=range",
+  "mc_pass": 0.2356,
+  "mc_fail": 0.2902,
+  "chrono": {
+   "pass": 0.6503875968992248,
+   "fail": 0.27984496124031005
+  }
+ },
+ {
+  "id": "idea-vid-trend-fvg-15m",
+  "key": "disp=1.5;tpR=3",
+  "mc_pass": 0.0116,
+  "mc_fail": 0.0526,
+  "chrono": {
+   "pass": 0.4635658914728682,
+   "fail": 0.4077519379844961
+  }
+ }
+]
